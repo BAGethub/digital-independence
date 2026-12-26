@@ -173,10 +173,11 @@ Zur Downloadgröße kommt im Betrieb noch Speicher für das Kontextfenster dazu.
 
 > **MoE – großes Modell, kleine Grafikkarte?** Qwen4-35B-A3B ist ein
 > *Mixture-of-Experts*-Modell: Pro Token sind nur rund 3 der 35 Milliarden Parameter
-> aktiv (daher "A3B"). Dazu kommt eine große Embedding-Tabelle (rund 20 Milliarden
-> weitere Parameter), deshalb ist der Download so groß. Teile des Modells können deshalb im normalen RAM liegen, ohne
-> dass es unbenutzbar langsam wird. Wenn es also heißt, so ein Modell laufe "auf einer
-> 8-GB-Grafikkarte", heißt das nicht, dass es komplett hineinpasst: Der Rest braucht
+> aktiv (daher "A3B"). Teile des Modells können deshalb im normalen RAM liegen, ohne
+> dass es unbenutzbar langsam wird. Der Download ist trotzdem groß, auch weil eine
+> Embedding-Tabelle mit rund 20 Milliarden weiteren Parametern dazukommt.
+> Wenn es also heißt, so ein Modell laufe "auf einer 8-GB-Grafikkarte", heißt das
+> nicht, dass es komplett hineinpasst: Der Rest braucht
 > trotzdem viel RAM, und das Tempo hängt stark von Hardware und Einstellungen ab.
 
 Erwartet nicht, dass diese Modelle gleiche qualität bieten wie die von OpenAI, Google, Anthropic, usw.. Die Modelle, die man aktuell in der Cloud bekommt, brauchen ein vielfaches an RAM/VRAM. Für viele Aufgaben braucht man das aber auch nicht umbedingt.
