@@ -55,7 +55,7 @@ Nextcloud (App)
       ↓  HTTP-Request (OpenAI-kompatibl)
    Ollama
       ↓  lädt Modell in RAM
-   LLM-Modell (z.B. Llama 3, Mistral, Phi-3)
+   LLM-Modell (z.B. Llama, Qwen, Gemma)
       ↓
    Antwort zurück an Nextcloud
 ```
@@ -154,17 +154,31 @@ services:
 > - 13B-Parameter-Modell: ~16 GB RAM
 >
 > Ohne GPU läuft alles auf der CPU. Das ist langsam, aber funktioniert.
-> Für eine VM im Kurs: Llama 3.2 3B oder Phi-3 Mini sind realistisch.
+> Für eine VM im Kurs: `llama3.2:3b` oder `qwen3.5:2b` sind realistisch.
 
 ### Modelle im Überblick
 
-| Modell          | Größe    | Stärken                             |
-|-----------------|----------|-------------------------------------|
-| llama3.2:3b     | ~2 GB    | Schnell, gut für einfache Tasks     |
-| phi3:mini       | ~2.3 GB  | Microsoft, gut für (einfachen) Code |
-| mistral:7b      | ~4 GB    | Ausgewogen, gut für Deutsch         |
-| llama3:8b       | ~5 GB    | Gute Qualität, braucht mehr RAM     |
-| deepseek-r1:8b  | ~5 GB    | Gut für Reasoning/Analyse           |
+Stand: Dezember 2026. Neue Modelle erscheinen ständig, aktuelle Tags und Größen stehen in der [Ollama-Bibliothek](https://ollama.com/library).
+
+| Modell          | Download | Einordnung                                              |
+|-----------------|----------|---------------------------------------------------------|
+| llama3.2:3b     | ~2 GB    | Älter, aber klein; unser Beispiel für die VM            |
+| qwen3.5:2b      | ~3 GB    | Kleines, neueres Modell; ebenfalls für die VM denkbar   |
+| qwen3.5:4b      | ~3.3 GB  | Für Rechner mit 8 GB RAM                                |
+| qwen3.5:9b      | ~7 GB    | Für Grafikkarten mit 8 GB, mit begrenztem Kontextfenster |
+| gemma4:e4b      | ~7 GB    | Von Google; ähnlicher Speicherbedarf wie qwen3.5:9b     |
+| qwen4:35b-a3b   | ~37 GB   | Deutlich größer, siehe Hinweis zu MoE                   |
+
+Zur Downloadgröße kommt im Betrieb noch Speicher für das Kontextfenster dazu.
+
+> **MoE – großes Modell, kleine Grafikkarte?** Qwen4-35B-A3B ist ein
+> *Mixture-of-Experts*-Modell: Pro Token sind nur rund 3 der 35 Milliarden Parameter
+> aktiv (daher "A3B"). Teile des Modells können deshalb im normalen RAM liegen, ohne
+> dass es unbenutzbar langsam wird. Der Download ist trotzdem groß, auch weil eine
+> Embedding-Tabelle mit rund 20 Milliarden weiteren Parametern dazukommt.
+> Wenn es also heißt, so ein Modell laufe "auf einer 8-GB-Grafikkarte", heißt das
+> nicht, dass es komplett hineinpasst: Der Rest braucht
+> trotzdem viel RAM, und das Tempo hängt stark von Hardware und Einstellungen ab.
 
 Erwartet nicht, dass diese Modelle gleiche qualität bieten wie die von OpenAI, Google, Anthropic, usw.. Die Modelle, die man aktuell in der Cloud bekommt, brauchen ein vielfaches an RAM/VRAM. Für viele Aufgaben braucht man das aber auch nicht umbedingt.
 
